@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>保安及管理員 消防與保安知識手冊 | 左側導航</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family:
+          "Segoe UI",
+          "Roboto",
+          "Noto Sans TC",
+          system-ui,
+          -apple-system,
+          BlinkMacSystemFont,
+          "Helvetica Neue",
+          sans-serif;
+        background: #eef2f7;
+        color: #1e2a3a;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      /* 整體佈局: 左側邊欄 + 右側主內容 */
+      .app-layout {
+        display: flex;
+        height: 100vh;
+        width: 100%;
+        overflow: hidden;
+      }
+
+      /* ========= 左側 ASIDE 樣式 ========= */
+      .sidebar {
+        width: 280px;
+        background: #0b3b3f;
+        color: white;
+        display: flex;
+        flex-direction: column;
+        box-shadow: 2px 0 12px rgba(0, 0, 0, 0.08);
+        overflow-y: auto;
+        flex-shrink: 0;
+        transition: all 0.2s;
+      }
+
+      .sidebar-header {
+        padding: 1.5rem 1.2rem 0.8rem;
+        border-bottom: 1px solid #2c6e6e;
+        margin-bottom: 0.5rem;
+      }
+
+      .sidebar-header h2 {
+        font-size: 1.3rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: #ffd966;
+        margin: 0;
+      }
+
+      .sidebar-header p {
+        font-size: 0.75rem;
+        color: #cbd5e6;
+        margin-top: 6px;
+      }
+
+      /* 垂直選單 */
+      .nav-menu-vertical {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        padding: 0.8rem 0.8rem 1.5rem;
+        flex: 1;
+      }
+
+      .nav-btn-vert {
+        background: transparent;
+        border: none;
+        text-align: left;
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
+        font-weight: 500;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-family: inherit;
+        color: #e0f2fe;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+      }
+
+      .nav-btn-vert:hover {
+        background: #1f6e76;
+        color: white;
+        transform: translateX(2px);
+      }
+
+      .nav-btn-vert.active {
+        background: #ffb347;
+        color: #1e2a2f;
+        font-weight: 600;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+      }
+
+      /* 自定義捲軸 */
+      .sidebar::-webkit-scrollbar {
+        width: 5px;
+      }
+      .sidebar::-webkit-scrollbar-track {
+        background: #1f555a;
+      }
+      .sidebar::-webkit-scrollbar-thumb {
+        background: #ffb347;
+        border-radius: 8px;
+      }
+
+      /* ========= 右側 MAIN 內容區 ========= */
+      .main-area {
+        flex: 1;
+        background: #f8fafc;
+        overflow-y: auto;
+        padding: 1.8rem 2rem 2rem 2rem;
+      }
+
+      .main-area::-webkit-scrollbar {
+        width: 8px;
+      }
+      .main-area::-webkit-scrollbar-track {
+        background: #e2e8f0;
+      }
+      .main-area::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+
+      /* 內容卡片容器 */
+      .section-card {
+        display: none;
+        animation: fadeIn 0.25s ease;
+        max-width: 1200px;
+        margin: 0 auto;
+      }
+
+      .section-card.active-section {
+        display: block;
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* 排版美化 */
+      h2 {
+        font-size: 1.9rem;
+        /* border-left: 6px solid #e25822; */
+        padding-left: 1rem;
+        margin: 0 0 1.2rem 0;
+        color: #0b3b3f;
+      }
+
+      h3 {
+        font-size: 1.4rem;
+        margin: 1.2rem 0 0.8rem 0;
+        color: #1e5f66;
+        border-bottom: 2px solid #cbd5e1;
+        padding-bottom: 0.3rem;
+      }
+
+      h4 {
+        font-size: 1.2rem;
+        margin: 1rem 0 0.5rem;
+        color: #2c6e6e;
+      }
+
+      p,
+      li {
+        font-size: 1rem;
+        color: #2d3e4b;
+        line-height: 1.5;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1.2rem 0;
+        font-size: 0.95rem;
+        overflow-x: auto;
+        display: block;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      }
+
+      th,
+      td {
+        border: 1px solid #cfdfe6;
+        padding: 10px 12px;
+        text-align: left;
+        vertical-align: top;
+      }
+
+      th {
+        background: #e6f2f5;
+        font-weight: 600;
+        color: #0b4b52;
+      }
+
+      tr:nth-child(even) {
+        background-color: #f9fbfd;
+      }
+
+      ul,
+      ol {
+        margin: 0.8rem 0 1rem 1.8rem;
+      }
+
+      li {
+        margin: 0.4rem 0;
+      }
+
+      .note {
+        background: #fef7e0;
+        border-left: 5px solid #f4b942;
+        padding: 0.8rem 1.2rem;
+        margin: 1rem 0;
+        border-radius: 12px;
+        font-size: 0.95rem;
+      }
+
+      .warning {
+        background: #ffe6e5;
+        border-left: 5px solid #d1452b;
+        padding: 0.8rem 1.2rem;
+        margin: 1rem 0;
+        border-radius: 12px;
+      }
+
+      footer {
+        text-align: center;
+        padding: 1.5rem 0 0.5rem;
+        font-size: 0.8rem;
+        color: #5f7d8c;
+        border-top: 1px solid #e2edf2;
+        margin-top: 2rem;
+      }
+
+      /* 響應式：小螢幕將左側選單改為頂部式（但依然保留aside標籤） */
+      @media (max-width: 768px) {
+        .app-layout {
+          flex-direction: column;
+          height: auto;
+          overflow: visible;
+        }
+        .sidebar {
+          width: 100%;
+          height: auto;
+          max-height: 280px;
+          overflow-y: auto;
+          flex-direction: column;
+        }
+        .nav-menu-vertical {
+          flex-direction: row;
+          flex-wrap: wrap;
+          justify-content: flex-start;
+          gap: 0.5rem;
+          padding: 0.8rem;
+        }
+        .nav-btn-vert {
+          flex: 0 0 auto;
+          white-space: nowrap;
+          padding: 0.5rem 1rem;
+        }
+        .main-area {
+          height: auto;
+          padding: 1.2rem;
+        }
+        body {
+          overflow: auto;
+        }
+      }
+
+      /* 自定義標記 */
+      .badge-icon {
+        background: #e25822;
+        font-size: 0.7rem;
+        padding: 0.15rem 0.5rem;
+        border-radius: 20px;
+        margin-left: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app-layout">
+      <!-- 左側 ASIDE 選單 -->
+      <aside class="sidebar">
+        <div class="sidebar-header">
+          <h2>
+            <img
+              src="./WhatsAppMe_chg1.jpeg"
+              alt="Security Guard Icon"
+              style="width: 60px; height: auto"
+            />
+            保安 · 消防知識
+          </h2>
+          <p>香港法例第95F / 460章 整合自學</p>
+        </div>
+        <div class="nav-menu-vertical" id="verticalNavMenu">
+          <!-- JS 動態生成左側選項 -->
+        </div>
+        <div
+          style="
+            padding: 1rem 1rem 1.2rem;
+            font-size: 0.7rem;
+            color: #9ab3b0;
+            text-align: center;
+          "
+        >
+          修訂日期：2026.03
+        </div>
+      </aside>
+
+      <!-- 右側主要內容區 -->
+      <main class="main-area" id="mainContentArea">
+        <!-- 動態注入各章節內容 -->
+        <div id="dynamicContent"></div>
+        <footer>
+          📚 依據香港《消防條例》及《保安及護衛服務條例》整理 | 僅供內部自學參考
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      // 完整章節數據 (基於先前完整合併內容)
+      const sectionsData = [
+        {
+          id: "sec1",
+          title: "📖 《消防（消除火警危險）規例》",
+          content: `
+            <h2>第一部分：《消防（消除火警危險）規例》（第95F章）</h2>
+            <h3>1. 重要定義（第2條）</h3>
+            <ul>
+                <li><strong>處所</strong>：對處所的提述，包括該處所的任何部分。</li>
+                <li><strong>逃生途徑</strong>：就某處所而言，指在顧及該處所的用途或擬作的用途下，為了人身安全而所需的逃生途徑。</li>
+                <li><strong>物件或東西</strong>：就某處所而言，指任何不屬該處所的用途或擬作的用途所需的<strong>裝置、配件或固定附着物</strong>。</li>
+                <li><strong>汽車</strong>：包括電單車（不論是否附有側車）。</li>
+                <li><strong>租賃</strong>：包括分租租賃。</li>
+                <li><strong>工程</strong>：包括本規例規定須進行的任何種類作業和須採取的任何種類行動。</li>
+            </ul>
+            <h3>2. 消除火警危險通知書（第3條）</h3>
+            <p>處長如信納任何處所之內或之上存在火警危險，可送達消除火警危險通知書。<br>送達對象（按優先順序）：</p>
+            <ol><li>因本身的作為、失責或容受以致該火警危險產生或持續的人。</li><li>若上述人士是其他人的受僱人或代理人，則送達該其他人。</li><li>若上述人士不能輕易尋獲或不在香港，則送達該處所的<strong>擁有人、租客、佔用人或負責人</strong>。</li></ol>
+            <p><strong>通知書內容</strong>：規定獲送達人在指定限期內消除火警危險；規定進行為消除火警危險所需的工程。</p>
+            <h3>3. 處長可進行工程及移走物件（第4條）</h3>
+            <p>如獲送達通知書的人 (a) 沒有在限期內消除火警危險；或 (b) 在通知書送達後12個月內，致使、准許或容受該火警危險再次產生。<br>處長可安排進行必需的工程，移走和接管相關的物件或東西。<br>前提：處長必須信納該火警危險構成發生火警的<strong>即時及重大危險</strong>；或一旦發生火警，<strong>相當可能會大幅提高</strong>對人命造成的危險。</p>
+            <h3>4. 罪行及罰則（第9條）</h3>
+            <p>獲送達消除火警危險通知書的人如沒有遵從規定，或導致火警危險再次產生，即屬犯罪：<br>一經定罪，可處<strong>第6級罰款（$100,000港元）</strong>；持續罪行，可就罪行持續的<strong>每日</strong>另處罰款<strong>$10,000港元</strong>。</p>
+            <div class="note">📌 根據現行第95F章，每日罰款為$10,000。另非註冊承辦商干擾消防裝置，可處罰款$50,000（《消防（裝置及設備）規例》）。</div>
+        `,
+        },
+        {
+          id: "sec2",
+          title: "🔥 燃燒學與滅火原理",
+          content: `
+            <h2>第二部分：燃燒學與滅火原理</h2>
+            <h3>1. 燃燒三角（火的三元素）</h3>
+            <ul><li><strong>燃料</strong>：可燃物（固體、液體、氣體、金屬）。</li><li><strong>氧氣</strong>：助燃物（地球大氣中約佔20%）。</li><li><strong>熱力</strong>：達到燃點的能量（如燒焊火花、煙頭、機器高溫）。</li><li>缺一不可。滅火原理就是移除其中任何一個元素，防止鏈式反應。</li></ul>
+            <h3>2. 火的種類（五類）</h3>
+            <table><thead><tr><th>分類</th><th>說明</th><th>例子</th></tr></thead><tbody>
+            <tr><td>A類火（固體火）</td><td>固體物質燃燒</td><td>木材、紙張、衣服、塑膠、纖維等</td></tr>
+            <tr><td>B類火（液體火）</td><td>易燃液體燃燒</td><td>汽油、煤油、酒精、蠟等</td></tr>
+            <tr><td>C類火（氣體火）</td><td>易燃氣體燃燒</td><td>煤氣、石油氣、天然氣等</td></tr>
+            <tr><td>D類火（金屬火）</td><td>金屬物質燃燒</td><td>鋁、鋅、鎂等</td></tr>
+            <tr><td>E類火（電火）</td><td>電器或電力設備引發的火警</td><td>任何電器所產生之火</td></tr>
+            </tbody></table>
+            <div class="warning">⚠️ 錯誤判定火類並使用錯誤的滅火劑，可能導致火勢惡化或觸電危險。</div>
+            <h3>3. 滅火原理</h3>
+            <ul><li><strong>飢餓法（隔離法）</strong>：阻止燃料供應，搬走可燃物、切斷燃料來源。</li><li><strong>窒息法</strong>：阻塞氧氣的流入，使用滅火毯、泡沫覆蓋、二氧化碳。</li><li><strong>冷卻法</strong>：減低火場溫度，使用水劑滅火筒、花灑系統。</li></ul>
+            <p>💡 撲滅電火的正確方法是使用<strong>窒息法</strong>，切勿使用水劑。</p>
+        `,
+        },
+        {
+          id: "sec3",
+          title: "🛠️ 消防裝置與設備",
+          content: `
+            <h2>第三部分：消防裝置與設備</h2>
+            <h3>1. 裝置分類</h3>
+            <ul><li><strong>半自動/手動裝置</strong>：滅火筒、手動火警警鐘（打破玻璃）、滅火毯、沙桶、消防喉/輪、消防栓。</li><li><strong>全自動裝置</strong>：煙霧/溫度偵測器、消防泵、自動花灑系統、防火閘/門、水簾系統、出口指示牌、消防升降機。</li></ul>
+            <h3>2. 滅火毯</h3>
+            <p>玻璃纖維織布製造，可阻擋高達<strong>550℃</strong>；撲滅爐頭、油鍋火災，包裹逃生，隔火隔熱不導電。常見尺寸：1.2m×1.2m / 1.2m×1.8m / 1.8m×1.8m。</p>
+            <h3>3. 自動花灑系統（玻璃球色標）</h3>
+            <table><thead><tr><th>顏色</th><th>操作溫度</th><th>適用環境</th></tr></thead><tbody>
+            <tr><td>橙</td><td>57℃</td><td>冷藏室、低溫空調辦公室、資料中心、遊艇</td></tr>
+            <tr><td>紅</td><td>68℃</td><td>住宅、學校、商場、一般寫字樓（最常見）</td></tr>
+            <tr><td>黃</td><td>79℃</td><td>機械室、倉庫、輕工業區</td></tr>
+            <tr><td>綠</td><td>93℃</td><td>商業廚房、鍋爐房、發電機室</td></tr>
+            <tr><td>藍</td><td>141℃</td><td>鑄造廠、焊接區、重工業區</td></tr>
+            <tr><td>淡紫</td><td>182℃</td><td>化工廠、高熱儲存區</td></tr>
+            <tr><td>黑</td><td>204/260℃</td><td>焚化爐、煉油廠、危險品儲存區</td></tr>
+            </tbody></table>
+            <p><strong>選型原則</strong>：花灑頭啟動溫度通常比環境最高正常溫度高出約30℃，防止誤觸。感溫元件為玻璃球液體膨脹破裂或金屬片變形。</p>
+            <h3>4. 消防流水警鐘</h3>
+            <p>花灑系統啟動時水流觸發警鐘，標示「SPRINKLER ALARM – WHEN BELL RINGS CALL FIRE DEPT.」。</p>
+            <h3>5. 水簾系統</h3>
+            <p>流量：每平方米外牆開口處每分鐘≥10升；獨立水缸儲水量最少供系統運作30分鐘。</p>
+            <h3>6. 消防栓（街井）顏色分類</h3>
+            <table><thead><tr><th>顏色</th><th>含義</th></tr></thead><tbody>
+            <tr><td>紅色</td><td>連接淡水，最常見</td></tr>
+            <tr><td>黃色</td><td>連接海水（制水時期應急）</td></tr>
+            <tr><td>綠色</td><td>經處理的污水（再生水）</td></tr>
+            <tr><td>銀色</td><td>未正式移交消防處</td></tr>
+            <tr><td>藍色出水口</td><td>消防栓損壞中，無法使用</td></tr>
+            </tbody></table>
+            <div class="note">📅 法例規定：消防裝置每12個月須由註冊承辦商檢查一次，14日內發出證書F.S.251。</div>
+        `,
+        },
+        {
+          id: "sec4",
+          title: "🧯 滅火筒種類與使用",
+          content: `
+            <h2>第四部分：滅火筒的種類與使用</h2>
+            <h3>滅火筒分類總表</h3>
+            <table><thead><tr><th>類別</th><th>外身顏色</th><th>適用火警</th><th>不適用 / 注意事項</th></tr></thead><tbody>
+            <tr><td>水劑</td><td>紅色</td><td>A類（固體火）</td><td>不適用於電火、油火及化學物；切勿用於著火電器</td></tr>
+            <tr><td>二氧化碳水式</td><td>紅色</td><td>A類（一般固體）</td><td>切勿用以撲滅電火</td></tr>
+            <tr><td>泡沫式（化學泡沫）</td><td>奶白／米色</td><td>A、B類</td><td>不適用電火；地毯式覆蓋液體表面</td></tr>
+            <tr><td>乾粉式</td><td>藍色</td><td>A、B、C、D、E類（所有火警）</td><td>避免密閉空間吸入乾粉，可用於飛機輪胎火</td></tr>
+            <tr><td>二氧化碳氣體式</td><td>黑色（銀頂）</td><td>A、B、E類（電火、油火）</td><td>小心凍燒傷，氣體無孔不入</td></tr>
+            </tbody></table>
+            <h3>已過時的氣體滅火劑</h3>
+            <p>BTM（HALON 1301）、BCF（HALON 1211）因破壞臭氧層已被淘汰。</p>
+            <h3>使用要點口訣：「拉、瞄、壓、掃」</h3>
+            <ul><li>拉出安全插針；瞄準火焰底部；壓下操作桿；向火焰底部橫掃。</li><li>水劑/二氧化碳：向火底部噴射；泡沫式：地毯式覆蓋液體面；二氧化碳：保持距離防凍傷。</li></ul>
+            <h3>擺放與保養規定</h3>
+            <ul><li>步行距離不可超過15米，安裝在明顯易見處。</li><li>每月檢查氣壓表、外觀；每年由註冊承辦商檢查一次，14日內發證書。</li><li>乾粉滅火筒每隔半年倒置約10分鐘，防止凝固。</li></ul>
+        `,
+        },
+        {
+          id: "sec5",
+          title: "🚒 火警級別與消防車",
+          content: `
+            <h2>第五部分：火警級別與消防車調派</h2>
+            <table><thead><tr><th>火警級別</th><th>消防車數量</th><th>消防員人數</th><th>說明</th></tr></thead><tbody>
+            <tr><td>一級火警</td><td>5架以下</td><td>約20多名</td><td>初步出動「四紅一白」車組（泵車、鋼梯、升降台、搶救車、救護車）</td></tr>
+            <tr><td>二級火警</td><td>5-15架</td><td>約50人</td><td>酒店、醫院、危險品倉庫等特別風險場所</td></tr>
+            <tr><td>三級火警</td><td>15-20架</td><td>逾100人</td><td>火勢未受控，濃煙蔓延，多人被困</td></tr>
+            <tr><td>四級火警</td><td>20-35架</td><td>100-150人</td><td>副消防總長指揮</td></tr>
+            <tr><td>五級火警</td><td>35架以上</td><td>至少150人</td><td>消防總長指揮，動用全港資源</td></tr>
+            <tr><td>災難級</td><td>全港資源</td><td>全港消防員</td><td>僅處長有權發出，廣泛或連串事故</td></tr>
+            </tbody></table>
+            <div class="note">🚒 最初派往現場車輛：泵車、細搶、鋼梯、升降台、救護車。</div>
+        `,
+        },
+        {
+          id: "sec6",
+          title: "📋 火警處理程序",
+          content: `
+            <h2>第六部分：火警處理程序</h2>
+            <h3>假火警（誤鳴）程序</h3>
+            <ol><li>消防訊號/火警鐘響 → 最短時間趕往現場</li><li>確認是否有火警 → 匯報上級，於控制室PANEL確認位置</li><li>按下FIRE ALARM BUTTON，安排他人巡視上下兩層</li><li>若無煙火，按下「靜音」(ALARM SILENCE)</li><li>記錄OB，匯報管理處/工程部，系統重置(SYSTEM RESET)</li><li>拍照記錄（探測器/BREAK GLASS）及掛牌</li></ol>
+            <h3>真火警處理程序</h3>
+            <ul><li>立即匯報上級、IC、EMO，說明火勢嚴重性</li><li>如有需要打破Break Glass啟動警鐘</li><li>安全情況下使用滅火筒撲救，消防員到場後交由消防員指揮</li><li>如訊號未傳至消防局，即致電999，安排隊員引路並疏導人流</li><li>記錄受影響租戶，拍照存檔，記錄消防設施損壞情況</li><li>通知消防承辦商整理系統，檢查機房/泵房，出IR報告</li></ul>
+            <div class="warning">特別情況：消防系統故障時，待消防員到場確認後才可重置系統。</div>
+        `,
+        },
+        {
+          id: "sec7",
+          title: "📆 重大火災案例",
+          content: `
+            <h2>第七部分：香港重大火災案例回顧</h2>
+            <table><thead><tr><th>年份</th><th>事件</th><th>地點</th><th>級別</th><th>傷亡</th><th>概要</th></tr></thead><tbody>
+            <tr><td>1996</td><td>嘉利大廈大火</td><td>佐敦</td><td>五級</td><td>41死80傷</td><td>電梯工程火花引燃井道雜物</td></tr>
+            <tr><td>1997</td><td>寶勒巷卡拉OK縱火案</td><td>尖沙咀</td><td>三級</td><td>17死13傷</td><td>涉黑縱火</td></tr>
+            <tr><td>2008</td><td>嘉禾大廈大火</td><td>旺角</td><td>五級</td><td>4死(2消防員)</td><td>夜店起火，混合用途大樓</td></tr>
+            <tr><td>2011</td><td>花園街大火</td><td>旺角</td><td>四級</td><td>9死34傷</td><td>排檔雜物起火</td></tr>
+            <tr><td>2016</td><td>牛頭角迷你倉大火</td><td>牛頭角</td><td>四級</td><td>2消防殉職</td><td>迷你倉堆疊雜物燃燒108小時</td></tr>
+            <tr><td>2020</td><td>油麻地唐樓火警</td><td>油麻地</td><td>一級</td><td>7死10傷</td><td>蠟燭起火</td></tr>
+            <tr><td>2025</td><td>宏福苑五級火</td><td>大埔</td><td>五級</td><td>44死62傷</td><td>外牆竹棚助長火勢</td></tr>
+            </tbody></table>
+            <p>共通教訓：施工工程＋易燃物＋老舊建築（唐樓、工廈）成火災黑洞。</p>
+        `,
+        },
+        {
+          id: "sec8",
+          title: "⚖️ 保安監管與法例",
+          content: `
+            <h2>第八部分：保安行業監管與法例</h2>
+            <h3>監管機構</h3>
+            <ul><li>保安及護衛業管理委員會</li><li>保安公司監察小組</li><li>警察牌照課</li></ul>
+            <h3>主要法例</h3>
+            <p>香港法例第460章《保安及護衛服務條例》</p>
+            <h3>保安工作定義（第2條）</h3>
+            <ul><li>護衛財產</li><li>護衛任何人或地方以防止或偵測罪行的發生</li><li>安裝、保養或修理保安裝置</li><li>為個別處所或地方設計附有保安裝置的系統</li></ul>
+            <h3>保安公司牌照類別</h3>
+            <ul><li>第一類別：提供保安服務</li><li>第二類別：武裝運送服務</li><li>第三類別：安裝、保養、修理保安裝置及系統設計</li></ul>
+        `,
+        },
+        {
+          id: "sec9",
+          title: "🪪 保安人員許可證",
+          content: `
+            <h2>第九部分：保安人員許可證（牌照）</h2>
+            <table><thead><tr><th>類別</th><th>工作範圍</th><th>年齡限制</th></tr></thead><tbody>
+            <tr><td>甲類（第一類別）</td><td>單幢式私人住宅建築物，無須攜槍</td><td>70歲以上須醫生證明</td></tr>
+            <tr><td>乙類（第二類別）</td><td>護衛工作（非甲類）無須攜槍</td><td>65-70歲需牌照課續期</td></tr>
+            <tr><td>丙類（第三類別）</td><td>須攜帶槍械彈藥執行的護衛工作</td><td>上限60歲</td></tr>
+            <tr><td>丁類（第四類別）</td><td>安裝、保養、修理保安裝置及系統設計</td><td>—</td></tr>
+            </tbody></table>
+            <h3>入職要求</h3>
+            <ul><li>居港三年或以上（非港居民須來源地無犯罪記錄）</li><li>無案底；提供兩名非親屬人士資料</li><li>申請費用$160（$50申請費不退）</li></ul>
+            <p>許可證有效期五年，到期前三至六個月續期。未持證從事保安工作可罰款$10,000及監禁三個月。</p>
+        `,
+        },
+        {
+          id: "sec10",
+          title: "📜 許可證守則",
+          content: `
+            <h2>第十部分：保安人員許可證守則</h2>
+            <ul><li>值班時一直攜帶許可證，警務人員查閱時出示</li><li>只能從事許可證註明類別的工作</li><li>每月工作不可超過372小時，正常每天不超過12小時</li><li>更換僱主或遭刑事檢控，須14日內書面通知警務處長</li></ul>
+            <h3>可撤銷許可證罪行（第460章第17條）</h3>
+            <ul><li>違反《社團條例》或《危險藥物條例》</li><li>欺詐、不誠實行為罪行</li><li>涉及暴力的罪行（監禁）</li><li>違反《刑事罪行條例》任何刑罰</li></ul>
+        `,
+        },
+        {
+          id: "sec11",
+          title: "🧑‍✈️ 品行守則",
+          content: `
+            <h2>第十一部分：保安人員品行守則</h2>
+            <h3>基本守則</h3>
+            <ul><li>遵守公司規則，保持警覺，有禮貌，樂於助人</li><li>準時上班，交接清楚，與客戶同事建立良好關係</li><li>不得以權謀私，不得索取利益；當值時不得飲酒、吸毒、賭博、睡覺</li></ul>
+            <h3>良好工作態度</h3>
+            <ul><li>守時不遲到早退，減少私人電話</li><li>聽取指示，協助同事，閱讀工作文件，失誤如實報告</li></ul>
+            <h3>保安人員開門七件事</h3>
+            <p>📌 保安員許可證、工作證、記事簿、對講機、電筒、警棍、哨子</p>
+            <h3>儀表要求</h3>
+            <ul><li>頭髮整齊不蓋額，每四星期剪髮一次；男士每天剃鬍，女士淡妝；太陽鏡款式不誇張</li></ul>
+        `,
+        },
+        {
+          id: "sec12",
+          title: "📡 無線電使用",
+          content: `
+            <h2>第十二部分：無線電對講機使用守則</h2>
+            <ul><li>溝通要點：準確、簡潔、清晰、有禮、專業</li><li>不可發出無必要訊息（音樂、粗話）</li><li>發訊前先決定內容，必要時寫下，簡短易明；隨時聆聽即時回答</li><li>配戴正確位置，選用正確頻度，檢查音量及電量</li></ul>
+        `,
+        },
+        {
+          id: "sec13",
+          title: "🎯 主要職責",
+          content: `
+            <h2>第十三部分：保安人員主要職責</h2>
+            <ul><li>保障生命</li><li>保護財產</li><li>防止罪案</li><li>維持治安</li></ul>
+            <h3>日常職責</h3>
+            <ul><li>防止未經許可進入大廈，登記訪客</li><li>應付緊急事故，妥善保管鑰匙</li><li>巡邏，確保消防安全</li><li>處理投訴</li></ul>
+            <div class="note">🌟 重要儀表代表：個人形象、公司形象、團隊精神、保安行業專業象徵。</div>
+        `,
+        },
+        {
+          id: "sec14",
+          title: "⚙️ 補充法例",
+          content: `
+            <h2>第十四部分：補充法例規定</h2>
+            <h3>《消防（裝置及設備）規例》（第95B章）第7、8條</h3>
+            <ul><li>非註冊承辦商不得保養檢查消防裝置，違者第5級罰款$50,000。</li><li>擁有人須保持裝置有效，每12個月檢查一次，14日內送交證書(F.S.251)。</li></ul>
+            <h3>《消防（消除火警危險）規例》（第95F章）</h3>
+            <ul><li>處長可送達消除火警危險通知書（第3條）。</li><li>違反第9條：第6級罰款$100,000，持續每日$10,000。</li></ul>
+            <h3>《保安及護衛服務條例》補充罰則</h3>
+            <ul><li>僱主僱用或終止保安員，14日內書面通知處長，違者可罰$10,000及監禁三個月。</li><li>僱主不得要求無牌人士擔任保安工作，違者罰$10,000及監禁三個月。</li></ul>
+        `,
+        },
+      ];
+
+      // 獲取 DOM 元素
+      const navContainer = document.getElementById("verticalNavMenu");
+      const contentContainer = document.getElementById("dynamicContent");
+
+      // 建立所有卡片容器 (預先隱藏)
+      const sectionCards = [];
+      sectionsData.forEach((sec, idx) => {
+        // 建立卡片div
+        const cardDiv = document.createElement("div");
+        cardDiv.id = sec.id;
+        cardDiv.className = "section-card";
+        if (idx === 0) cardDiv.classList.add("active-section");
+        cardDiv.innerHTML = sec.content;
+        contentContainer.appendChild(cardDiv);
+        sectionCards.push(cardDiv);
+      });
+
+      // 建立左側選單按鈕
+      sectionsData.forEach((sec, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "nav-btn-vert";
+        if (idx === 0) btn.classList.add("active");
+        btn.textContent = sec.title;
+        btn.dataset.id = sec.id;
+        btn.addEventListener("click", () => {
+          // 移除所有按鈕 active 類別
+          document
+            .querySelectorAll(".nav-btn-vert")
+            .forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          // 隱藏所有卡片，顯示當前卡片
+          sectionCards.forEach((card) =>
+            card.classList.remove("active-section"),
+          );
+          const targetCard = document.getElementById(sec.id);
+          if (targetCard) targetCard.classList.add("active-section");
+          // 可選：滾動內容區頂部
+          document.querySelector(".main-area").scrollTop = 0;
+        });
+        navContainer.appendChild(btn);
+      });
+    </script>
+  </body>
+</html>
