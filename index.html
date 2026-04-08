@@ -6,7 +6,7 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <title>保安及管理員 消防與保安知識手冊 | 左側導航</title>
+    <title>保安及管理員 消防與保安知識手冊 | 左側導航（已更新）</title>
     <style>
       * {
         margin: 0;
@@ -38,7 +38,7 @@
         overflow: hidden;
       }
 
-      /* ========= 左側 ASIDE 樣式 ========= */
+      /* 左側欄 */
       .sidebar {
         width: 280px;
         background: #0b3b3f;
@@ -122,7 +122,7 @@
         border-radius: 8px;
       }
 
-      /* ========= 右側 MAIN 內容區 ========= */
+      /* 右側主內容 */
       .main-area {
         flex: 1;
         background: #f8fafc;
@@ -343,7 +343,7 @@
     </div>
 
     <script>
-      // 完整章節數據 (基於先前完整合併內容)
+      // 完整章節數據（已根據查證內容更新）
       const sectionsData = [
         {
           id: "sec1",
@@ -402,13 +402,13 @@
             <p>玻璃纖維織布製造，可阻擋高達<strong>550℃</strong>；撲滅爐頭、油鍋火災，包裹逃生，隔火隔熱不導電。常見尺寸：1.2m×1.2m / 1.2m×1.8m / 1.8m×1.8m。</p>
             <h3>3. 自動花灑系統（玻璃球色標）</h3>
             <table><thead><tr><th>顏色</th><th>操作溫度</th><th>適用環境</th></tr></thead><tbody>
-            <tr><td>橙</td><td>57℃</td><td>冷藏室、低溫空調辦公室、資料中心、遊艇</td></tr>
-            <tr><td>紅</td><td>68℃</td><td>住宅、學校、商場、一般寫字樓（最常見）</td></tr>
-            <tr><td>黃</td><td>79℃</td><td>機械室、倉庫、輕工業區</td></tr>
-            <tr><td>綠</td><td>93℃</td><td>商業廚房、鍋爐房、發電機室</td></tr>
-            <tr><td>藍</td><td>141℃</td><td>鑄造廠、焊接區、重工業區</td></tr>
-            <tr><td>淡紫</td><td>182℃</td><td>化工廠、高熱儲存區</td></tr>
-            <tr><td>黑</td><td>204/260℃</td><td>焚化爐、煉油廠、危險品儲存區</td></tr>
+            <tr><td style="background-color:#FFA500; color:#000; font-weight:bold;">橙色 (Orange)</td><td>57℃</td><td>冷藏室、低溫空調辦公室、資料中心、遊艇</td></tr>
+            <tr><td style="background-color:#FF0000; color:#fff; font-weight:bold;">紅色 (Red)</td><td>68℃</td><td>住宅、學校、商場、一般寫字樓（最常見）</td></tr>
+            <tr><td style="background-color:#FFFF00; color:#000; font-weight:bold;">黃色 (Yellow)</td><td>79℃</td><td>機械室、倉庫、輕工業區</td></tr>
+            <tr><td style="background-color:#008000; color:#fff; font-weight:bold;">綠色 (Green)</td><td>93℃</td><td>商業廚房、鍋爐房、發電機室</td></tr>
+            <tr><td style="background-color:#0000FF; color:#fff; font-weight:bold;">藍色 (Blue)</td><td>141℃</td><td>鑄造廠、焊接區、重工業區</td></tr>
+            <tr><td style="background-color:#C8A2C8; color:#000; font-weight:bold;">淡紫 (Purple)</td><td>182℃</td><td>化工廠、高熱儲存區</td></tr>
+            <tr><td style="background-color:#000000; color:#fff; font-weight:bold;">黑色 (Black)</td><td>204-227℃</td><td>焚化爐、煉油廠、危險品儲存區</td></tr>
             </tbody></table>
             <p><strong>選型原則</strong>：花灑頭啟動溫度通常比環境最高正常溫度高出約30℃，防止誤觸。感溫元件為玻璃球液體膨脹破裂或金屬片變形。</p>
             <h3>4. 消防流水警鐘</h3>
@@ -417,11 +417,11 @@
             <p>流量：每平方米外牆開口處每分鐘≥10升；獨立水缸儲水量最少供系統運作30分鐘。</p>
             <h3>6. 消防栓（街井）顏色分類</h3>
             <table><thead><tr><th>顏色</th><th>含義</th></tr></thead><tbody>
-            <tr><td>紅色</td><td>連接淡水，最常見</td></tr>
-            <tr><td>黃色</td><td>連接海水（制水時期應急）</td></tr>
-            <tr><td>綠色</td><td>經處理的污水（再生水）</td></tr>
-            <tr><td>銀色</td><td>未正式移交消防處</td></tr>
-            <tr><td>藍色出水口</td><td>消防栓損壞中，無法使用</td></tr>
+            <tr><td style="background-color:#FF0000; color:#fff; font-weight:bold;">紅色 (Red)</td><td>連接淡水，最常見，絕大多數情況下優先使用</td></tr>
+            <tr><td style="background-color:#FFD700; color:#000; font-weight:bold;">黃色 (Yellow)</td><td>連接海水（鹹水），制水時期應急備用</td></tr>
+            <tr><td style="background-color:#008000; color:#fff; font-weight:bold;">綠色 (Green)</td><td>使用經處理的污水（再生水）</td></tr>
+            <tr><td style="background-color:#C0C0C0; color:#000; font-weight:bold;">銀色 (Silver)</td><td>新設或尚未正式移交消防處使用</td></tr>
+            <tr><td style="background-color:#ADD8E6; color:#000; font-weight:bold;">藍色出水口 (Blue Outlet Cover)</td><td>消防栓損壞中，無法使用（以藍色管口蓋標示）</td></tr>
             </tbody></table>
             <div class="note">📅 法例規定：消防裝置每12個月須由註冊承辦商檢查一次，14日內發出證書F.S.251。</div>
         `,
@@ -469,9 +469,17 @@
           content: `
             <h2>第六部分：火警處理程序</h2>
             <h3>假火警（誤鳴）程序</h3>
-            <ol><li>消防訊號/火警鐘響 → 最短時間趕往現場</li><li>確認是否有火警 → 匯報上級，於控制室PANEL確認位置</li><li>按下FIRE ALARM BUTTON，安排他人巡視上下兩層</li><li>若無煙火，按下「靜音」(ALARM SILENCE)</li><li>記錄OB，匯報管理處/工程部，系統重置(SYSTEM RESET)</li><li>拍照記錄（探測器/BREAK GLASS）及掛牌</li></ol>
+            <ol><li>消防訊號/火警鐘響 → 最短時間趕往現場</li><li>確認是否有火警 → 匯報上級，於控制室PANEL確認位置</li><li>按下FIRE ALARM BUTTON，安排他人巡視上下兩層</li><li>若無煙火，按下「靜音」(ALARM SILENCE)</li><li><strong>記錄OB（Occurrence Book 記事簿）</strong>：詳細記錄事件時間、地點、經過、涉事人員及處理措施，內容包括：<br>
+            - Who：報告人姓名、編號、通知對象；<br>
+            - What：假火警具體情況（探測器編號、誤鳴原因）；<br>
+            - Where：具體樓層、單位號、探測器位置；<br>
+            - When：接獲報警時間、確認時間、重置時間；<br>
+            - Why：可能原因（設備故障、施工干擾、煙霧觸發等）；<br>
+            - Action Taken：巡視結果、PANEL確認位置、按下靜音、重置系統、上報管理處/工程部、拍照記錄等。</li>
+            <li>匯報管理處/工程部，系統重置(SYSTEM RESET)</li>
+            <li>拍照記錄（探測器/BREAK GLASS）及掛牌</li></ol>
             <h3>真火警處理程序</h3>
-            <ul><li>立即匯報上級、IC、EMO，說明火勢嚴重性</li><li>如有需要打破Break Glass啟動警鐘</li><li>安全情況下使用滅火筒撲救，消防員到場後交由消防員指揮</li><li>如訊號未傳至消防局，即致電999，安排隊員引路並疏導人流</li><li>記錄受影響租戶，拍照存檔，記錄消防設施損壞情況</li><li>通知消防承辦商整理系統，檢查機房/泵房，出IR報告</li></ul>
+            <ul><li>立即匯報上級、IC、EMO，說明火勢嚴重性</li><li>如有需要打破Break Glass啟動警鐘</li><li>安全情況下使用滅火筒撲救，消防員到場後交由消防員指揮</li><li>如訊號未傳至消防局，即致電999，安排隊員引路並疏導人流</li><li>記錄受影響租戶，拍照存檔，記錄消防設施損壞情況</li><li>通知消防承辦商整理系統，檢查機房/泵房，出具<strong>IR報告 (Incident Report 事故報告)</strong>：內容須包括火警基本資料（報警時間、火勢位置、燃燒物質）、應急行動記錄（匯報對象、指揮人員、撤離情況）、現場設備狀況（被啟動的消防裝置）、消防設施損壞記錄（拍照存檔）、後續跟進（通知註冊承辦商到場檢查、系統修復）及改善建議。</li></ul>
             <div class="warning">特別情況：消防系統故障時，待消防員到場確認後才可重置系統。</div>
         `,
         },
@@ -479,15 +487,15 @@
           id: "sec7",
           title: "📆 重大火災案例",
           content: `
-            <h2>第七部分：香港重大火災案例回顧</h2>
+            <h2>第七部分：香港重大火災案例回顧（已更新傷亡數字）</h2>
             <table><thead><tr><th>年份</th><th>事件</th><th>地點</th><th>級別</th><th>傷亡</th><th>概要</th></tr></thead><tbody>
-            <tr><td>1996</td><td>嘉利大廈大火</td><td>佐敦</td><td>五級</td><td>41死80傷</td><td>電梯工程火花引燃井道雜物</td></tr>
+            <tr><td>1996</td><td>嘉利大廈大火</td><td>佐敦</td><td>五級</td><td>41死81傷</td><td>電梯工程火花引燃井道雜物</td></tr>
             <tr><td>1997</td><td>寶勒巷卡拉OK縱火案</td><td>尖沙咀</td><td>三級</td><td>17死13傷</td><td>涉黑縱火</td></tr>
-            <tr><td>2008</td><td>嘉禾大廈大火</td><td>旺角</td><td>五級</td><td>4死(2消防員)</td><td>夜店起火，混合用途大樓</td></tr>
+            <tr><td>2008</td><td>嘉禾大廈大火</td><td>旺角</td><td>五級</td><td>4死(2消防員) 55傷</td><td>夜店起火，混合用途大樓</td></tr>
             <tr><td>2011</td><td>花園街大火</td><td>旺角</td><td>四級</td><td>9死34傷</td><td>排檔雜物起火</td></tr>
             <tr><td>2016</td><td>牛頭角迷你倉大火</td><td>牛頭角</td><td>四級</td><td>2消防殉職</td><td>迷你倉堆疊雜物燃燒108小時</td></tr>
             <tr><td>2020</td><td>油麻地唐樓火警</td><td>油麻地</td><td>一級</td><td>7死10傷</td><td>蠟燭起火</td></tr>
-            <tr><td>2025</td><td>宏福苑五級火</td><td>大埔</td><td>五級</td><td>44死62傷</td><td>外牆竹棚助長火勢</td></tr>
+            <tr><td>2025</td><td>宏福苑五級火</td><td>大埔</td><td>五級</td><td>44死62傷，約279人失聯</td><td>外牆竹棚助長火勢</td></tr>
             </tbody></table>
             <p>共通教訓：施工工程＋易燃物＋老舊建築（唐樓、工廈）成火災黑洞。</p>
         `,
@@ -513,13 +521,13 @@
           content: `
             <h2>第九部分：保安人員許可證（牌照）</h2>
             <table><thead><tr><th>類別</th><th>工作範圍</th><th>年齡限制</th></tr></thead><tbody>
-            <tr><td>甲類（第一類別）</td><td>單幢式私人住宅建築物，無須攜槍</td><td>70歲以上須醫生證明</td></tr>
-            <tr><td>乙類（第二類別）</td><td>護衛工作（非甲類）無須攜槍</td><td>65-70歲需牌照課續期</td></tr>
+            <tr><td>甲類（第一類別）</td><td>單幢式私人住宅建築物，無須攜槍</td><td>無年齡上限；65歲或以上須提交註冊醫生證明書，每兩年續交一次</td></tr>
+            <tr><td>乙類（第二類別）</td><td>護衛工作（非甲類）無須攜槍</td><td>年齡上限為70歲；65歲或以上須提交註冊醫生證明書</td></tr>
             <tr><td>丙類（第三類別）</td><td>須攜帶槍械彈藥執行的護衛工作</td><td>上限60歲</td></tr>
             <tr><td>丁類（第四類別）</td><td>安裝、保養、修理保安裝置及系統設計</td><td>—</td></tr>
             </tbody></table>
             <h3>入職要求</h3>
-            <ul><li>居港三年或以上（非港居民須來源地無犯罪記錄）</li><li>無案底；提供兩名非親屬人士資料</li><li>申請費用$160（$50申請費不退）</li></ul>
+            <ul><li>居港三年或以上（非港居民須來源地無犯罪記錄）</li><li>無案底；提供兩名非親屬人士資料</li><li><strong>申請費用：$160（包括$50申請費及$110簽發費）</strong>。申請表可於警務處牌照課索取或於網上預約系統辦理。</li></ul>
             <p>許可證有效期五年，到期前三至六個月續期。未持證從事保安工作可罰款$10,000及監禁三個月。</p>
         `,
         },
